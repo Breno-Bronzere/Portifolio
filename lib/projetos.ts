@@ -1,157 +1,143 @@
+export type Imagem = { src: string; aba: string; legenda: string; retrato?: boolean };
+
 export type Projeto = {
   slug: string;
   nome: string;
-  tipo: string;
-  ano: string;
+  tagline: string;
   resumo: string;
-  numeros?: { valor: string; rotulo: string }[];
-  feito: string[];
-  stack: string[];
-  imagem?: { src: string; alt: string };
+  situacao: string;
+  ativo: boolean;
+  ondeRoda: string;
+  oQueE: string;
+  equipe?: string;
+  minhaParte?: string[];
+  stack: { grupo?: string; itens: string[] }[];
+  galeria?: Imagem[];
+  notaGaleria?: string;
   link?: { href: string; label: string };
 };
 
-// Dados de 04/11/2026.
-export const numerosReset = [
-  { valor: "3,4 mil", rotulo: "jogadores já entraram" },
-  { valor: "23,7 mil", rotulo: "horas jogadas" },
-  { valor: "148", rotulo: "online ao mesmo tempo no pico" },
-];
-export const dataNumeros = "4 de novembro de 2026";
-
 export const projetos: Projeto[] = [
+  {
+    slug: "mgr-call",
+    nome: "MGR Call",
+    tagline: "Chamados de manutenção abertos pelo QR Code colado no aparelho.",
+    resumo:
+      "Pensado para academias. Quem vê um aparelho com problema aponta o celular para a etiqueta e abre o chamado em segundos. O técnico atende pela fila no aplicativo, e o gestor acompanha pelo painel web o que está fora de uso, há quanto tempo e com quem.",
+    situacao: "TCC em andamento",
+    ativo: true,
+    ondeRoda: "Celular e navegador",
+    oQueE: "Chamados de manutenção por QR Code",
+    equipe: "TCC em equipe com Yan Papa, Leo Nycolas e Pedro Ohara.",
+    minhaParte: [
+      "O sistema de cargos e permissões, na API e no app.",
+      "O site do produto e o painel do gestor, com login pela API.",
+      "O começo do fluxo de chamado aguardando peça.",
+    ],
+    stack: [
+      { grupo: "API", itens: ["Node.js", "Express", "Prisma", "PostgreSQL"] },
+      { grupo: "App", itens: ["React Native", "Expo"] },
+      { grupo: "Site e painel", itens: ["Next.js", "Tailwind"] },
+    ],
+    galeria: [
+      { src: "/projetos/mgr-site.webp", aba: "Site", legenda: "O site do produto." },
+      { src: "/projetos/mgr-operador.webp", aba: "Operador", legenda: "O operador abre o chamado pelo QR Code." },
+      { src: "/projetos/mgr-tecnico.webp", aba: "Técnico", legenda: "O técnico atende pela fila." },
+    ],
+  },
+  {
+    slug: "big-picture",
+    nome: "Big Picture",
+    tagline: "Um launcher para usar o PC como console, do sofá, só com o controle.",
+    resumo:
+      "Junta numa tela só os jogos da Steam, da Microsoft Store, de emuladores e qualquer .exe, além de Netflix, YouTube e Spotify. Tudo funciona pelo controle de PS5, até dentro dos sites que ele abre. Tem central de controle por cima do jogo, tempo de jogo, conquistas e repetição instantânea gravada com FFmpeg. O nome ainda é provisório.",
+    situacao: "Em desenvolvimento, v0.15",
+    ativo: true,
+    ondeRoda: "Windows",
+    oQueE: "Launcher de jogos e streaming",
+    stack: [
+      { grupo: "Núcleo", itens: ["Rust", "Tauri"] },
+      { grupo: "Interface", itens: ["JavaScript", "HTML", "CSS"] },
+      { grupo: "Vídeo", itens: ["FFmpeg"] },
+    ],
+    galeria: [
+      { src: "/projetos/bp-inicio.webp", aba: "Início", legenda: "Tela inicial." },
+      { src: "/projetos/bp-biblioteca.webp", aba: "Biblioteca", legenda: "Biblioteca com jogos de várias lojas." },
+      { src: "/projetos/bp-central.webp", aba: "Central", legenda: "Central de controle por cima do jogo." },
+    ],
+    notaGaleria: "Prints com dados de exemplo.",
+  },
   {
     slug: "reset-gg",
     nome: "Reset GG",
-    tipo: "Servidor de GTA RP (FiveM)",
-    ano: "2026",
+    tagline: "O servidor de GTA RP que eu operei e programei.",
     resumo:
-      "Servidor no ar desde julho. Cuido da operação e dos sistemas que a cidade usa e que não vieram prontos.",
-    numeros: [
-      { valor: "4.805", rotulo: "contas" },
-      { valor: "3.468", rotulo: "jogadores únicos" },
-      { valor: "23.766", rotulo: "horas jogadas" },
-      { valor: "161", rotulo: "resources" },
+      "Passaram pela cidade 3,4 mil jogadores, que somaram 23,7 mil horas de jogo, com pico de 148 online ao mesmo tempo. Além da operação, escrevi o que não vinha pronto: ranking de kills, eventos criados pelos próprios jogadores, cargos da staff, telas ajustadas para qualquer resolução e o /treino, um aim trainer com 10 modos dentro do servidor. Hoje o servidor está encerrado.",
+    situacao: "Encerrado",
+    ativo: false,
+    ondeRoda: "PC, dentro do GTA V",
+    oQueE: "Servidor de GTA RP (FiveM)",
+    stack: [
+      { grupo: "Jogo", itens: ["Lua", "vRP", "FiveM"] },
+      { grupo: "Telas", itens: ["HTML", "CSS", "JavaScript"] },
+      { grupo: "Infra", itens: ["MariaDB", "Docker", "Linux"] },
     ],
-    feito: [
-      "Ranking semanal e mensal de kills em evento, com o prêmio entregue pela loja.",
-      "/evento para os próprios jogadores criarem eventos.",
-      "Cargos da staff com níveis, cada um só com o que precisa.",
-      "Roleta diária com skin de 24 horas e VIP automático para quem dá boost no Discord.",
-      "29 telas do jogo ajustadas para qualquer resolução, do 4:3 ao ultrawide.",
-      "/tela: compartilhamento de tela com som, direto no navegador.",
-      "Entrada pelo Discord quando a Steam não abre no FiveM.",
-      "Spawn novo, caixas de Halloween e mapas otimizados.",
+    galeria: [
+      { src: "/nuis/guia.png", aba: "Guia", legenda: "Guia de boas-vindas, a primeira tela de quem entrava." },
+      { src: "/nuis/treino.png", aba: "/treino", legenda: "/treino: escolha do modo e resultado da rodada." },
+      { src: "/nuis/treino-benchmark.png", aba: "Benchmark", legenda: "/treino: benchmark com cenários fixos.", retrato: true },
+      { src: "/nuis/treino-ranking.png", aba: "Ranking", legenda: "/treino: ranking por modo e dificuldade.", retrato: true },
     ],
-    stack: ["Lua", "vRP", "MariaDB", "JavaScript", "Docker", "Linux"],
-  },
-  {
-    slug: "treino",
-    nome: "/treino",
-    tipo: "Treino de mira dentro do jogo",
-    ano: "2026",
-    resumo:
-      "Um aim trainer dentro do servidor. O jogador treina num hangar só dele, contra clones de si mesmo, com nota, recorde e ranking.",
-    numeros: [
-      { valor: "10", rotulo: "modos" },
-      { valor: "11 mil", rotulo: "linhas de código" },
-    ],
-    feito: [
-      "Flick, tracking, leitura de movimento, smoke, carro, drive-by e helicóptero.",
-      "Benchmark com cenários fixos de 60 segundos.",
-      "Ranking por modo e dificuldade, percentil e gráfico de evolução.",
-      "Clones e carros existem só na tela de quem treina, sem pesar na cidade.",
-    ],
-    stack: ["Lua", "FiveM", "HTML", "CSS", "JavaScript", "MariaDB"],
-    imagem: { src: "/nuis/treino.png", alt: "Menu do /treino com a lista de modos e o resultado de uma rodada" },
+    notaGaleria: "Os nomes nos prints são de exemplo.",
   },
   {
     slug: "resetgg-com",
     nome: "resetgg.com",
-    tipo: "Site e loja com entrega no jogo",
-    ano: "2026",
+    tagline: "Site e loja do servidor, com entrega automática no jogo.",
     resumo:
-      "Site e loja do servidor, no lugar de uma plataforma paga. O jogador entra com o Discord, paga, e o item chega no personagem sozinho.",
-    numeros: [
-      { valor: "155", rotulo: "pedidos" },
-      { valor: "3", rotulo: "formas de pagamento" },
+      "Fiz no lugar de uma plataforma paga. O jogador entrava com o Discord, pagava com PIX, cartão ou PayPal, e o item chegava no personagem sozinho, sem entrega em dobro. Foram 155 pedidos. O site também tinha o ranking público de kills e um painel da staff com manual e quiz.",
+    situacao: "Site no ar, servidor encerrado",
+    ativo: false,
+    ondeRoda: "Navegador",
+    oQueE: "Loja com entrega no jogo",
+    stack: [
+      { grupo: "Back-end", itens: ["Node.js", "Express", "SQLite"] },
+      { grupo: "Pagamento", itens: ["Mercado Pago", "PayPal"] },
+      { grupo: "Infra", itens: ["Docker"] },
     ],
-    feito: [
-      "Login com Discord e PIX, cartão e PayPal.",
-      "Entrega automática no jogo, sem item em dobro.",
-      "Carrinho com vários itens e cupons de parceiro.",
-      "Ranking de kills público e painel da staff com manual e quiz.",
-    ],
-    stack: ["Node.js", "Express", "SQLite", "Mercado Pago", "PayPal", "Docker"],
-    link: { href: "https://resetgg.com", label: "Abrir o site" },
+    galeria: [{ src: "/projetos/resetgg-loja.webp", aba: "Loja", legenda: "A loja, com a escolha de dias e nível do VIP." }],
+    link: { href: "https://resetgg.com", label: "Abrir resetgg.com" },
+  },
+];
+
+export const outrosProjetos: Projeto[] = [
+  {
+    slug: "financas-familia",
+    nome: "Controle Financeiro Familiar",
+    tagline: "Um app para a minha família ver para onde o dinheiro vai.",
+    resumo:
+      "Importa extratos em OFX e CSV, conecta aos bancos pela Pluggy e separa os gastos por categoria, pessoa e assinatura. Roda no meu servidor de casa, com backup toda noite.",
+    situacao: "Em uso em casa",
+    ativo: true,
+    ondeRoda: "Navegador",
+    oQueE: "Finanças da casa",
+    stack: [{ itens: ["Next.js", "TypeScript", "PostgreSQL", "Vitest"] }],
   },
   {
     slug: "bots-discord",
     nome: "Bots do Discord",
-    tipo: "Integração Discord e jogo",
-    ano: "2026",
-    resumo: "Os bots que ligam a comunidade ao servidor: whitelist, suporte e ferramentas da staff.",
-    numeros: [{ valor: "4,6 mil", rotulo: "contas na whitelist" }],
-    feito: [
-      "Whitelist por painel, gravando direto no banco do jogo.",
-      "Pesquisa global de jogador e consulta da staff pelo Discord.",
-    ],
-    stack: ["TypeScript", "discord.js", "Node.js", "Docker"],
-  },
-  {
-    slug: "financas-familia",
-    nome: "Controle Financeiro Familiar",
-    tipo: "App para a minha casa",
-    ano: "2026",
-    resumo: "Um app para a família ver para onde o dinheiro vai. Roda no meu servidor de casa.",
-    numeros: [
-      { valor: "65", rotulo: "testes" },
-      { valor: "239", rotulo: "regras de categoria" },
-    ],
-    feito: [
-      "Importa extrato em OFX e CSV e categoriza sozinho.",
-      "Conexão com os bancos pela Pluggy.",
-      "Gastos dos últimos 6 meses, por categoria, por pessoa e por assinatura.",
-      "Backup toda noite.",
-    ],
-    stack: ["Next.js", "TypeScript", "PostgreSQL", "Better Auth", "Vitest"],
+    tagline: "Os bots que ligavam a comunidade da Reset ao servidor.",
+    resumo:
+      "Whitelist por painel gravando direto no banco do jogo, tickets de suporte, pesquisa de jogador e ferramentas da staff. Passaram 4,6 mil contas pela whitelist.",
+    situacao: "Encerrado",
+    ativo: false,
+    ondeRoda: "Discord",
+    oQueE: "Whitelist, suporte e staff",
+    stack: [{ itens: ["TypeScript", "discord.js", "Node.js", "Docker"] }],
   },
 ];
 
-export type Nui = { src: string; titulo: string; texto: string; enquadrar?: "centro" | "retrato" };
-
-export const nuis: Nui[] = [
-  {
-    src: "/nuis/guia.png",
-    titulo: "Guia de boas-vindas",
-    texto: "A primeira tela de quem entra na cidade.",
-    enquadrar: "centro",
-  },
-  {
-    src: "/nuis/treino.png",
-    titulo: "/treino, modos",
-    texto: "Escolha do modo e o resultado da última rodada.",
-    enquadrar: "centro",
-  },
-  {
-    src: "/nuis/treino-benchmark.png",
-    titulo: "/treino, benchmark",
-    texto: "Rotinas e cenários fixos.",
-    enquadrar: "retrato",
-  },
-  {
-    src: "/nuis/treino-ranking.png",
-    titulo: "/treino, ranking",
-    texto: "Ranking por modo e dificuldade.",
-    enquadrar: "retrato",
-  },
-];
-
-export const stackGrupos = [
-  { titulo: "Linguagens", itens: "TypeScript, JavaScript, Lua, SQL, HTML e CSS" },
-  { titulo: "Front-end", itens: "React, Next.js, Tailwind CSS, NUI do FiveM" },
-  { titulo: "Back-end", itens: "Node.js, Express, APIs REST, discord.js" },
-  { titulo: "Banco", itens: "PostgreSQL, MySQL, MariaDB, SQLite" },
-  { titulo: "Infra", itens: "Docker, Linux, VPS" },
-  { titulo: "Integrações", itens: "Mercado Pago, PayPal, Pluggy, Discord" },
-];
+export const ferramentas = {
+  dia: ["TypeScript", "Node.js", "React", "Next.js", "SQL"],
+  tambem: ["Rust", "Lua", "React Native", "PostgreSQL", "MariaDB", "Docker", "Linux"],
+};

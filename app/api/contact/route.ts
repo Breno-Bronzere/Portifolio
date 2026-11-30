@@ -24,6 +24,17 @@ function getRateLimit(ip: string): { allowed: boolean; remaining: number } {
   return { allowed: true, remaining: RATE_LIMIT - entry.count };
 }
 
+const ASSUNTOS = ["Vaga ou estágio", "Projeto", "Outro assunto"];
+
+function escapar(texto: string): string {
+  return texto
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 function validateFields(name: string, email: string, message: string): string | null {
   if (!name || name.trim().length < 2) return "Nome deve ter pelo menos 2 caracteres.";
   if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return "E-mail inválido.";
@@ -48,7 +59,7 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  let body: { name?: string; email?: string; message?: string };
+  let body: { name?: string; email?: string; message?: string; subject?: string };
   try {
     body = await req.json();
   } catch {
@@ -56,6 +67,7 @@ export async function POST(req: NextRequest) {
   }
 
   const { name = "", email = "", message = "" } = body;
+  const assunto = ASSUNTOS.includes(body.subject ?? "") ? body.subject! : "Outro assunto";
 
   const validationError = validateFields(name, email, message);
   if (validationError) {
@@ -71,6 +83,10 @@ export async function POST(req: NextRequest) {
     );
   }
 
+  const nome = escapar(name.trim());
+  const mail = escapar(email.trim());
+  const texto = escapar(message.trim());
+
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: {
@@ -80,7 +96,7 @@ export async function POST(req: NextRequest) {
     body: JSON.stringify({
       from: "Portfolio Contact <onboarding@resend.dev>",
       to: ["brenobronzere@gmail.com"],
-      subject: `Nova mensagem de ${name.trim()} — Portfolio`,
+      subject: `[${assunto}] Nova mensagem de ${name.trim().replace(/\s+/g, " ")} — Portfolio`,
       reply_to: email.trim(),
       html: `
         <div style="font-family: sans-serif; max-width: 520px; margin: 0 auto; color: #3D6479;">
@@ -89,21 +105,25 @@ export async function POST(req: NextRequest) {
           <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
             <tr>
               <td style="padding: 10px 0; border-bottom: 1px solid #EDF1F5; color: #8FA9BE; width: 80px;">Nome</td>
-              <td style="padding: 10px 0; border-bottom: 1px solid #EDF1F5;">${name.trim()}</td>
+              <td style="padding: 10px 0; border-bottom: 1px solid #EDF1F5;">${nome}</td>
+            </tr>
+            <tr>
+              <td style="padding: 10px 0; border-bottom: 1px solid #EDF1F5; color: #8FA9BE;">Assunto</td>
+              <td style="padding: 10px 0; border-bottom: 1px solid #EDF1F5;">${assunto}</td>
             </tr>
             <tr>
               <td style="padding: 10px 0; border-bottom: 1px solid #EDF1F5; color: #8FA9BE;">E-mail</td>
               <td style="padding: 10px 0; border-bottom: 1px solid #EDF1F5;">
-                <a href="mailto:${email.trim()}" style="color: #5B85A3;">${email.trim()}</a>
+                <a href="mailto:${mail}" style="color: #5B85A3;">${mail}</a>
               </td>
             </tr>
             <tr>
               <td style="padding: 10px 0; color: #8FA9BE; vertical-align: top;">Mensagem</td>
-              <td style="padding: 10px 0; white-space: pre-wrap; line-height: 1.6;">${message.trim()}</td>
+              <td style="padding: 10px 0; white-space: pre-wrap; line-height: 1.6;">${texto}</td>
             </tr>
           </table>
           <p style="margin-top: 24px; font-size: 12px; color: #AABECB;">
-            Você pode responder diretamente a este e-mail para contatar ${name.trim()}.
+            Você pode responder diretamente a este e-mail para contatar ${nome}.
           </p>
         </div>
       `,

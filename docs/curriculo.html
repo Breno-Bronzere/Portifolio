@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Currículo · Breno Bronzere Freitas de Oliveira</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --azul: #1d4f91; --azul-escuro: #12325c; --texto: #1e2733; --suave: #586474; }
+  body { font-family: "Segoe UI", "Calibri", Arial, sans-serif; color: var(--texto); font-size: 9.2pt; line-height: 1.38; }
+  .pagina { width: 210mm; height: 297mm; display: flex; flex-direction: column; overflow: hidden; }
+  header { background: var(--azul-escuro); color: #fff; padding: 10mm 15mm 7mm; }
+  h1 { font-size: 21pt; font-weight: 600; letter-spacing: 0.01em; line-height: 1.1; }
+  .cargo { margin-top: 2mm; font-size: 11.5pt; color: #b9d0ee; }
+  .contatos { margin-top: 3.5mm; display: flex; flex-wrap: wrap; gap: 1.2mm 6mm; font-size: 8.8pt; color: #e6eef8; }
+  .contatos a { color: inherit; text-decoration: none; }
+  main { padding: 6mm 15mm 8mm; flex: 1; }
+  section { margin-top: 4.2mm; }
+  section:first-child { margin-top: 0; }
+  h2 { font-size: 10.2pt; font-weight: 700; color: var(--azul); text-transform: uppercase; letter-spacing: 0.08em;
+       padding-bottom: 1.2mm; border-bottom: 1.4px solid var(--azul); margin-bottom: 2.2mm; }
+  .item { margin-top: 2.3mm; break-inside: avoid; }
+  h2 + .item { margin-top: 0; }
+  .linha { display: flex; justify-content: space-between; gap: 6mm; align-items: baseline; }
+  .titulo { font-weight: 600; font-size: 10pt; }
+  .onde { color: var(--suave); }
+  .data { color: var(--azul); font-weight: 600; font-size: 8.8pt; white-space: nowrap; }
+  ul { margin-top: 1.2mm; padding-left: 4.2mm; }
+  li { margin-top: 0.6mm; }
+  li::marker { color: var(--azul); }
+  .stack { margin-top: 0.8mm; color: var(--suave); font-size: 8.7pt; }
+  .grade { display: grid; grid-template-columns: 30mm 1fr; gap: 0.8mm 4mm; }
+  .duas { display: grid; grid-template-columns: 1fr 52mm; gap: 8mm; }
+  .duas section { margin-top: 4.2mm; }
+  .grade dt { font-weight: 600; color: var(--azul-escuro); }
+  p.resumo { text-align: justify; }
+</style>
+</head>
+<body>
+<div class="pagina">
+  <header>
+    <h1>Breno Bronzere Freitas de Oliveira</h1>
+    <p class="cargo">Desenvolvedor Full Stack · Técnico em Desenvolvimento de Sistemas</p>
+    <div class="contatos">
+      <span>Boituva – SP</span>
+      <span>(15) 99661-0479</span>
+      <a href="mailto:brenobronzere@gmail.com">brenobronzere@gmail.com</a>
+      <a href="https://www.linkedin.com/in/breno-bronzere-freitas-de-oliveira-184966365">linkedin.com/in/breno-bronzere-freitas-de-oliveira-184966365</a>
+      <a href="https://github.com/Breno-Bronzere">github.com/Breno-Bronzere</a>
+      <a href="https://portifolio-breno-bronzere.vercel.app">portifolio-breno-bronzere.vercel.app</a>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2>Resumo profissional</h2>
+      <p class="resumo">
+        Desenvolvedor full stack em formação técnica, atuando hoje como suporte N1 de banco de dados. Experiência
+        prática do banco de dados à interface: criei e operei um servidor de jogo com 3,4 mil jogadores, uma loja online
+        com pagamentos e entrega automática e bots de Discord, e participo de um sistema de chamados com aplicativo e
+        painel web. Gosto de projetos que me tiram da zona de conforto.
+      </p>
+    </section>
+
+    <section>
+      <h2>Formação acadêmica</h2>
+      <div class="item">
+        <div class="linha"><span class="titulo">Técnico em Desenvolvimento de Sistemas integrado ao Ensino Médio</span><span class="data">2024 – 2026</span></div>
+        <div class="onde">Etec Sales Gomes · cursando</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Experiência profissional</h2>
+      <div class="item">
+        <div class="linha"><span class="titulo">Suporte N1 de Banco de Dados</span><span class="data">Atual</span></div>
+        <div class="onde">F2LTI · atendimento à Arqia</div>
+        <ul><li>Suporte de primeiro nível em banco de dados para o cliente Arqia.</li></ul>
+      </div>
+      <div class="item">
+        <div class="linha"><span class="titulo">Desenvolvedor e operador · Reset GG</span><span class="data">2026</span></div>
+        <div class="onde">Servidor de GTA RP (FiveM), projeto próprio, hoje encerrado</div>
+        <ul>
+          <li>Operação de um servidor com 3,4 mil jogadores, 23,7 mil horas jogadas e pico de 148 jogadores simultâneos.</li>
+          <li>Loja online com Mercado Pago (PIX e cartão) e PayPal, com entrega automática no jogo: 155 pedidos.</li>
+          <li>Bots do Discord com whitelist integrada ao banco do jogo (4,6 mil contas), suporte e ferramentas da staff.</li>
+          <li>Sistemas do jogo em Lua, interfaces em HTML, CSS e JavaScript e infraestrutura com Docker em servidor Linux.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Projetos</h2>
+      <div class="item">
+        <div class="linha"><span class="titulo">MGR Call · TCC em equipe</span><span class="data">2026 · em andamento</span></div>
+        <div>Sistema de chamados de manutenção aberto por QR Code, com API, aplicativo e painel web. Responsável pelo
+          sistema de cargos e permissões (API e app), pelo site do produto e pelo painel do gestor.</div>
+        <div class="stack">Node.js · Express · Prisma · PostgreSQL · React Native (Expo) · Next.js</div>
+      </div>
+      <div class="item">
+        <div class="linha"><span class="titulo">Big Picture</span><span class="data">2026 · em desenvolvimento</span></div>
+        <div>Launcher para Windows controlado pelo controle de PS5: reúne jogos de várias lojas e serviços de streaming,
+          com central de controle sobre o jogo e gravação de replay.</div>
+        <div class="stack">Rust · Tauri · JavaScript · FFmpeg</div>
+      </div>
+      <div class="item">
+        <div class="linha"><span class="titulo">Controle Financeiro Familiar</span><span class="data">2026</span></div>
+        <div>Aplicação web que importa extratos (OFX e CSV), conecta aos bancos pela Pluggy e categoriza os gastos da casa.</div>
+        <div class="stack">Next.js · TypeScript · PostgreSQL · Vitest</div>
+      </div>
+    </section>
+
+    <div class="duas">
+    <section>
+      <h2>Conhecimentos técnicos</h2>
+      <dl class="grade">
+        <dt>Linguagens</dt><dd>TypeScript, JavaScript, SQL, Lua, Rust, HTML, CSS, Python, PHP, C++</dd>
+        <dt>Front-end</dt><dd>React, Next.js, React Native (Expo), Tailwind CSS</dd>
+        <dt>Back-end</dt><dd>Node.js, Express, Prisma, APIs REST, integrações de pagamento</dd>
+        <dt>Banco de dados</dt><dd>PostgreSQL, MySQL / MariaDB, SQLite</dd>
+        <dt>Infraestrutura</dt><dd>Docker, Linux, Git</dd>
+        <dt>Pacote Office</dt><dd>Excel avançado, Word, PowerPoint</dd>
+      </dl>
+    </section>
+
+    <section>
+      <h2>Idiomas</h2>
+      <dl class="grade" style="grid-template-columns: 20mm 1fr">
+        <dt>Português</dt><dd>Nativo</dd>
+        <dt>Inglês</dt><dd>Intermediário</dd>
+      </dl>
+    </section>
+    </div>
+  </main>
+</div>
+</body>
+</html>
