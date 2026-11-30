@@ -53,6 +53,11 @@ precision highp float;
 in vec4 position;
 void main(){gl_Position=position;}`;
 
+// Fração da resolução da janela usada para desenhar (sem levar em conta o devicePixelRatio).
+const ESCALA = 0.33;
+// A fumaça anda devagar: 30 quadros por segundo bastam e liberam metade do trabalho.
+const INTERVALO_QUADRO = 1000 / 30;
+
 // --- RENDERER ---
 class Renderer {
   private readonly vertexSrc = vertexShaderSource;
@@ -75,7 +80,14 @@ class Renderer {
 
   constructor(canvas: HTMLCanvasElement, fragmentSource: string) {
     this.canvas = canvas;
-    this.gl = canvas.getContext("webgl2", { premultipliedAlpha: true, alpha: true });
+    this.gl = canvas.getContext("webgl2", {
+      premultipliedAlpha: true,
+      alpha: true,
+      antialias: false,
+      depth: false,
+      stencil: false,
+      powerPreference: "low-power",
+    });
     this.setup(fragmentSource);
     this.init();
   }
@@ -88,11 +100,12 @@ class Renderer {
     this.intensity = newIntensity;
   }
 
+  // A fumaça é toda borrada, então desenhar em resolução baixa e deixar o CSS esticar
+  // não muda nada no visual e corta o custo da GPU em ~10x (o shader roda por pixel).
   updateScale() {
-    const dpr = Math.max(1, window.devicePixelRatio);
     const { innerWidth: width, innerHeight: height } = window;
-    this.canvas.width = width * dpr;
-    this.canvas.height = height * dpr;
+    this.canvas.width = Math.max(1, Math.round(width * ESCALA));
+    this.canvas.height = Math.max(1, Math.round(height * ESCALA));
     this.gl?.viewport(0, 0, this.canvas.width, this.canvas.height);
   }
 
@@ -209,31 +222,52 @@ export default function SmokeBackground({
     const renderer = new Renderer(canvas, fragmentShaderSource);
     rendererRef.current = renderer;
 
-    const handleResize = () => renderer.updateScale();
-    handleResize();
+    let resizeFrame = 0;
+    const handleResize = () => {
+      cancelAnimationFrame(resizeFrame);
+      resizeFrame = requestAnimationFrame(() => {
+        renderer.updateScale();
+        renderer.render(performance.now());
+      });
+    };
+    renderer.updateScale();
     window.addEventListener("resize", handleResize);
 
-    let animationFrameId: number;
-    let isVisible = !document.hidden;
-
-    const handleVisibility = () => {
-      isVisible = !document.hidden;
-      if (isVisible) loop(performance.now());
-    };
-    document.addEventListener("visibilitychange", handleVisibility);
+    const reduzirMovimento = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let animationFrameId = 0;
+    let ultimo = -Infinity;
 
     const loop = (now: number) => {
+      animationFrameId = requestAnimationFrame(loop);
+      // Folga de 2 ms para o jitter do rAF não derrubar para 20 fps numa tela de 60 Hz.
+      if (now - ultimo < INTERVALO_QUADRO - 2) return;
+      ultimo = now;
       renderer.render(now);
-      if (isVisible) {
-        animationFrameId = requestAnimationFrame(loop);
-      }
     };
-    loop(0);
+
+    const iniciar = () => {
+      cancelAnimationFrame(animationFrameId);
+      if (document.hidden) return;
+      if (reduzirMovimento.matches) {
+        // Um quadro parado, com a fumaça já formada (no próximo quadro, depois de cor e intensidade).
+        animationFrameId = requestAnimationFrame(() => renderer.render(20000));
+        return;
+      }
+      animationFrameId = requestAnimationFrame(loop);
+    };
+    const parar = () => cancelAnimationFrame(animationFrameId);
+    const handleVisibility = () => (document.hidden ? parar() : iniciar());
+
+    document.addEventListener("visibilitychange", handleVisibility);
+    reduzirMovimento.addEventListener("change", iniciar);
+    iniciar();
 
     return () => {
       window.removeEventListener("resize", handleResize);
       document.removeEventListener("visibilitychange", handleVisibility);
+      reduzirMovimento.removeEventListener("change", iniciar);
       cancelAnimationFrame(animationFrameId);
+      cancelAnimationFrame(resizeFrame);
       renderer.reset();
     };
   }, []);

@@ -17,7 +17,7 @@ export default function Navbar() {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border bg-background/85 backdrop-blur-md">
+    <header className="sticky top-0 z-50 w-full border-b border-border bg-background/95">
       <div className="mx-auto flex h-14 w-[calc(100%-2rem)] max-w-6xl items-center justify-between md:w-[calc(100%-6rem)]">
         <Link
           href="/"
